@@ -3,12 +3,13 @@ import react from '@vitejs/plugin-react';
 import metaMapPlugin from 'vite-plugin-react-meta-map';
 
 export default defineConfig({
+  // A linha abaixo é a correção para o GitHub Pages.
+  // Ela diz ao Vite que os arquivos estão na subpasta do projeto.
+  base: '/veritas-theologica/', 
   plugins: [
     react(),
     metaMapPlugin({
-      // Aponta para o arquivo que contém a lista de páginas e metadados
       pageMetaMapFilePath: './src/pageMetaMap.js',
-      // Aponta para o componente que serve de "molde" para o HTML
       pageTemplateFilePath: './src/PageTemplate.jsx',
     }),
   ],
