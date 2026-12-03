@@ -7,10 +7,10 @@ export function Header() {
 
   const menuItems = [
     { path: '/', label: 'Início' },
+    { path: '/sobre', label: 'Sobre Nós' },
     { path: '/cursos', label: 'Cursos de Teologia' },
     { path: '/artigos', label: 'Artigos Teológicos' },
     { path: '/indicacoes', label: 'Indicações de Obras' },
-    { path: '/sobre', label: 'Sobre Nós' },
     { path: '/contato', label: 'Contato' },
   ];
 

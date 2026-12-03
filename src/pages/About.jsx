@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 
 export function About() {
   return (
-    <div className="w-full max-w-5xl mx-auto py-16 px-4 text-white">
+    <div className="w-full max-w-6xl mx-auto py-16 px-4 text-white">
       {/* Cabeçalho */}
       <div className="text-center mb-16">
         <h1 className="text-4xl md:text-5xl font-black text-brand-gold mb-4">Sobre a Veritas Theologica</h1>
@@ -12,24 +12,53 @@ export function About() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-16">
-        <div>
-          <h2 className="text-3xl font-bold text-white mb-6">Nossa Missão</h2>
-          <p className="text-gray-400 leading-relaxed mb-4 text-justify">
-            A <strong>Veritas Theologica</strong> nasceu do desejo de promover a excelência no estudo das Escrituras Sagradas. Nossa missão é fornecer materiais teológicos profundos, academicamente rigorosos e espiritualmente edificantes, tanto para o estudante iniciante quanto para o líder experiente.
-          </p>
-          <p className="text-gray-400 leading-relaxed text-justify">
-            Acreditamos que a teologia não deve ser apenas um exercício intelectual, mas uma jornada de transformação pessoal. Através de nossos e-books, livros físicos e cursos, buscamos equipar a Igreja para que compreenda e viva a verdade do Evangelho em sua plenitude.
-          </p>
-        </div>
-        <div className="bg-black/40 border border-white/10 p-8 rounded-lg text-center shadow-2xl">
-          <div className="w-32 h-32 mx-auto bg-brand-gold/10 rounded-full flex items-center justify-center mb-6">
-            <svg className="w-16 h-16 text-brand-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+      {/* Bloco Sobre o Autor com Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-12 items-start mb-16">
+        
+        {/* Lado Esquerdo: Foto com Efeito de Brilho */}
+        <div className="md:col-span-4 flex justify-center md:justify-start">
+          <div className="relative group w-64 h-64 md:w-80 md:h-80">
+            {/* O brilho dourado (Aura) - Fica invisível, e aparece no hover */}
+            <div className="absolute inset-0 bg-brand-gold rounded-full blur-2xl opacity-0 group-hover:opacity-40 transition-opacity duration-500"></div>
+            
+            {/* A Foto */}
+            <img 
+              src="/veritas-theologica/images/autor.jpg" 
+              alt="Mario Gabriel Spineti de Carvalho" 
+              className="relative z-10 w-full h-full object-cover rounded-full border-4 border-gray-700 transition-all duration-500 group-hover:border-brand-gold group-hover:scale-105 shadow-xl"
+            />
           </div>
-          <h3 className="text-2xl font-bold text-brand-gold mb-2">Sobre o Autor</h3>
-          <h4 className="text-lg text-white mb-4">Mario G. S. Carvalho</h4>
-          <p className="text-gray-400 text-sm leading-relaxed text-justify">
-            Dedico meu ministério ao ensino e à pesquisa teológica. Meu objetivo é descomplicar conceitos profundos e trazer luz à riqueza do texto bíblico, ajudando as pessoas a verem as Escrituras com uma nova perspectiva. Seja muito bem-vindo à nossa plataforma de estudos.
+        </div>
+
+        {/* Lado Direito: Textos */}
+        <div className="md:col-span-8 text-gray-300 leading-relaxed text-justify md:text-left">
+          <h2 className="text-3xl font-bold text-white mb-2">Sobre o Autor</h2>
+          <h3 className="text-2xl font-semibold text-brand-gold mb-6">Mario Gabriel Spineti de Carvalho</h3>
+          
+          <p className="mb-4">
+            Mario Gabriel Spineti de Carvalho, 29 anos, é casado, bacharel em Teologia pelo SEMINAD (Seminário Teológico das Assembleias de Deus) e formando em Técnico de Enfermagem pela UNITERP.
+          </p>
+          
+          <p className="mb-8">
+            Diácono na Assembleia de Deus Ministério do Belém, em São José do Rio Preto (SP), atua como professor de Teologia Sistemática Pentecostal e coordenador de turma no SEMINAD. Também é criador de conteúdo digital, levando ensino bíblico e teológico a quem deseja crescer no conhecimento da Palavra.
+          </p>
+
+          <h4 className="text-xl font-bold text-white mb-3 border-b border-gray-800 pb-2">Convicções Teológicas</h4>
+          <p className="mb-4">
+            Cristão protestante e pentecostal clássico, Mario reconhece a importância do mover da Rua Azusa, mas entende o Pentecostes como um evento contínuo na história, presente desde o Antigo Testamento e manifesto no Novo.
+          </p>
+          
+          <p className="mb-4">
+            Sua compreensão do batismo no Espírito Santo vai além da glossolalia e da xenolalia: a evidência suprema é a transformação de caráter, expressa no Fruto do Espírito (Gálatas 5:22-23).
+          </p>
+          
+          <p className="mb-8">
+            Defensor do continuísmo carismático, crê que o Espírito Santo sempre atuou e continua atuando na vida da Igreja e de cada crente, não apenas por meio dos dons, mas em toda a sua presença e ação.
+          </p>
+
+          <h4 className="text-xl font-bold text-white mb-3 border-b border-gray-800 pb-2">Propósito</h4>
+          <p className="mb-4">
+            Seus livros e artigos unem rigor acadêmico e sensibilidade pastoral, com linguagem didática e acessível, para edificar a Igreja e aprofundar a fé de seus leitores.
           </p>
         </div>
       </div>
