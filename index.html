@@ -1,11 +1,24 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
   <head>
+        <script type="text/javascript">
+      (function(l) {
+        if (l.search[1] === '/' ) {
+          var decoded = l.search.slice(1).split('&').map(function(s) { 
+            return s.replace(/~and~/g, '&')
+          }).join('?');
+          window.history.replaceState(null, null,
+              l.pathname.slice(0, -1) + decoded + l.hash
+          );
+        }
+      }(window.location))
+    </script>
     <meta charset="UTF-8" />
     <!-- CORREÇÃO DO FAVICON: Adicionado o nome do repositório -->
     <link rel="icon" type="image/svg+xml" href="/veritas-theologica/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>VERITAS THEOLOGICA</title>
+    <meta name="google-site-verification" content="rHBQvAtfMTSw4pUQxnKcF-GGZ7n_CRsMTJAcsSWbXfM" />
   </head>
   <body>
     <div id="root"></div>
