@@ -75,8 +75,8 @@ export function EbookDetail() {
           {/* BOTÕES DE AÇÃO */}
           <div className="flex flex-col gap-3 md:gap-4 mb-6 md:mb-10">
             <a href={livro.linkEbook} target="_blank" rel="noreferrer" className="bg-brand-gold text-black font-bold py-3 md:py-4 px-4 md:px-8 rounded text-center text-sm md:text-base hover:bg-yellow-500 transition-colors shadow-lg shadow-brand-gold/20">
-              Comprar E-book à Vista
-            </a>
+  Compre o E-book digital
+</a>
             
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4">
               <button 

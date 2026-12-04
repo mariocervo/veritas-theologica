@@ -9,7 +9,7 @@ export const ebooks = [
     capa: '/veritas-theologica/images/capa.jpg', 
     
     descricao: 'Uma obra profunda sobre as medidas bíblicas e a riqueza teológica contida nas Escrituras.',
-    linkEbook: 'https://pay.hotmart.com/COLE_O_LINK_AQUI',
+    linkEbook: 'https://pay.hotmart.com/F108595826T?checkoutMode=10&bid=1796400429881',
     linkFisico: 'https://pay.hotmart.com/COLE_O_LINK_AQUI',
     videoApresentacao: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
     
