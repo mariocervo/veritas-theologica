@@ -12,11 +12,14 @@
   "dependencies": {
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
+    "@unhead/react": "^3.5.5",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "react-helmet-async": "^3.2.0",
     "react-pageflip": "^2.0.3",
     "react-router-dom": "^7.18.7",
-    "three": "^0.187.0"
+    "three": "^0.187.0",
+    "vite-plugin-react-ssg": "^0.2.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

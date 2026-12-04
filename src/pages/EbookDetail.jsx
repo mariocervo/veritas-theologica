@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async'; // <-- NOVA IMPORTAÇÃO
 import { ebooks } from '../data/ebooks';
 import { BookScene } from '../components/3d/BookScene';
 import { BookPreview } from '../components/3d/BookPreview';
@@ -24,11 +25,36 @@ export function EbookDetail() {
   const mensagemCompartilhar = encodeURIComponent(`Conheça o e-book "${livro.titulo}" de ${livro.autor}, publicado pela Veritas Theologica.`);
   const tituloCompartilhar = encodeURIComponent(`${livro.titulo} - Veritas Theologica`);
 
+  // URL ABSOLUTA para a imagem (essencial para o WhatsApp)
+  const imagemCapaUrl = `https://mariocervo.github.io/veritas-theologica${livro.capa}`;
+
   return (
     <div className="w-full flex flex-col items-center pt-6 md:pt-10 px-4 md:px-20 pb-10 md:pb-20 relative">
       
+      {/* --- INÍCIO DAS METATAGS DINÂMICAS --- */}
+      <Helmet>
+        <title>{livro.titulo} - Veritas Theologica</title>
+        <meta name="description" content={livro.subtitulo || livro.descricao} />
+        
+        {/* Open Graph (Facebook, WhatsApp, LinkedIn) */}
+        <meta property="og:type" content="book" />
+        <meta property="og:title" content={livro.titulo} />
+        <meta property="og:description" content={livro.subtitulo || livro.descricao} />
+        <meta property="og:image" content={imagemCapaUrl} />
+        <meta property="og:url" content={currentUrl} />
+        <meta property="og:site_name" content="Veritas Theologica" />
+
+        {/* Twitter Card (X) */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={livro.titulo} />
+        <meta name="twitter:description" content={livro.subtitulo || livro.descricao} />
+        <meta name="twitter:image" content={imagemCapaUrl} />
+      </Helmet>
+      {/* --- FIM DAS METATAGS --- */}
+
       {/* MODAL DE PREVIEW ANIMADO */}
       {modalPreviewAberto && livro.previewPages && (
+        // ... (todo o seu código do modal permanece IGUAL)
         <div className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-black/95 p-2 md:p-4 overflow-hidden">
           <button 
             onClick={() => setModalPreviewAberto(false)}
@@ -48,6 +74,7 @@ export function EbookDetail() {
 
       {/* MODAL "POR QUE COMPRAR?" */}
       {modalVideoAberto && (
+        // ... (todo o seu código do modal permanece IGUAL)
         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-2 md:p-4">
           <div className="bg-gray-900 border border-brand-gold rounded-lg w-full max-w-4xl overflow-hidden relative shadow-2xl">
             <button onClick={() => setModalVideoAberto(false)} className="absolute top-2 right-4 text-white text-3xl font-bold hover:text-brand-gold z-10">&times;</button>
@@ -75,8 +102,8 @@ export function EbookDetail() {
           {/* BOTÕES DE AÇÃO */}
           <div className="flex flex-col gap-3 md:gap-4 mb-6 md:mb-10">
             <a href={livro.linkEbook} target="_blank" rel="noreferrer" className="bg-brand-gold text-black font-bold py-3 md:py-4 px-4 md:px-8 rounded text-center text-sm md:text-base hover:bg-yellow-500 transition-colors shadow-lg shadow-brand-gold/20">
-  Compre o E-book digital
-</a>
+              Compre o E-book digital
+            </a>
             
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4">
               <button 
