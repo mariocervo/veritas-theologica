@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && prestruct build --no-audit",
+    "build": "vite build && node scripts/prerender.js",
     "lint": "eslint .",
     "preview": "vite preview"
   },
@@ -33,7 +33,6 @@
     "eslint-plugin-react-refresh": "^0.5.8",
     "globals": "^17.14.0",
     "postcss": "^8.5.34",
-    "prestruct": "^1.6.0",
     "tailwindcss": "^3.4.19",
     "vike": "^0.4.271",
     "vite": "^8.4.0",

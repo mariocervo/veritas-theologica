@@ -1,0 +1,16 @@
+{
+  "routeCount": 2,
+  "succeeded": 2,
+  "cached": 0,
+  "force": true,
+  "routes": [
+    {
+      "path": "/",
+      "cached": true
+    },
+    {
+      "path": "/livro/do-covado-ao-talento",
+      "cached": true
+    }
+  ]
+}
