@@ -16,7 +16,8 @@ const routes = [
     path: '/',
     title: 'Veritas Theologica - Livros e E-books Teológicos',
     description: 'Explore as Escrituras Sagradas através de uma nova perspectiva.',
-    image: 'https://mariocervo.github.io/veritas-theologica/images/foto-autor.jpg',
+    // NOVA IMAGEM DA HOME:
+    image: 'https://mariocervo.github.io/veritas-theologica/images/foto-autor-livro.jpg',
     url: 'https://mariocervo.github.io/veritas-theologica/',
     type: 'website'
   },
@@ -24,7 +25,8 @@ const routes = [
     path: '/livro/do-covado-ao-talento',
     title: 'Do Côvado ao Talento - Veritas Theologica',
     description: 'Entenda as medidas bíblicas e descubra uma nova dimensão das Escrituras.',
-    image: 'https://mariocervo.github.io/veritas-theologica/images/capa.jpg',
+    // NOVA IMAGEM DO LIVRO:
+    image: 'https://mariocervo.github.io/veritas-theologica/images/capa-livro.jpg',
     url: 'https://mariocervo.github.io/veritas-theologica/livro/do-covado-ao-talento',
     type: 'book'
   }
