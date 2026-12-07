@@ -1,5 +1,5 @@
 import { BrowserRouter } from 'react-router-dom';
-import { AppLayout } from './AppLayout';
+import AppLayout from './AppLayout'; // <-- CORRIGIDO AQUI (sem chaves)
 
 function App() {
   return (

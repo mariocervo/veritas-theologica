@@ -12,7 +12,7 @@ import { EbookDetail } from './pages/EbookDetail';
 import { Courses } from './pages/Courses';
 import { Recommendations } from './pages/Recommendations';
 
-export function AppLayout() {
+export default function AppLayout() {
   return (
     <div className="flex flex-col min-h-screen w-full overflow-x-hidden">
       <Header />
