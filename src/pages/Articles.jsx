@@ -17,7 +17,8 @@ export function Articles() {
           <div key={artigo.id} className="bg-black/40 border border-white/10 rounded-lg overflow-hidden flex flex-col hover:border-brand-gold/50 transition-colors group">
             <div className="h-48 overflow-hidden">
               <img 
-                src={artigo.imagem} 
+                /* AQUI ESTÁ A CORREÇÃO: Usando o BASE_URL do Vite para achar a imagem */
+                src={artigo.imagem.startsWith('http') ? artigo.imagem : `${import.meta.env.BASE_URL}${artigo.imagem.replace(/^\//, '')}`} 
                 alt={artigo.titulo} 
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
               />

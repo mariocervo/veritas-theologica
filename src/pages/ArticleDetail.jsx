@@ -14,10 +14,8 @@ export function ArticleDetail() {
     );
   }
 
-  // CORREÇÃO AQUI: Verifica se o window existe antes de acessar
-  const currentUrl = typeof window !== 'undefined' 
-    ? window.location.href 
-    : `https://mariocervo.github.io/veritas-theologica/artigos/${artigo.id}`;
+  // Previne erro de window is not defined no Node.js (SSG)
+  const currentUrl = typeof window !== 'undefined' ? window.location.href : `https://mariocervo.github.io/veritas-theologica/artigos/${artigo.id}`;
 
   return (
     <div className="w-full max-w-3xl mx-auto py-16 px-4 text-white">
@@ -34,7 +32,8 @@ export function ArticleDetail() {
 
       {/* Imagem de Destaque */}
       <img 
-        src={artigo.imagem} 
+        /* AQUI ESTÁ A CORREÇÃO: Usando o BASE_URL do Vite */
+        src={artigo.imagem.startsWith('http') ? artigo.imagem : `${import.meta.env.BASE_URL}${artigo.imagem.replace(/^\//, '')}`} 
         alt={artigo.titulo} 
         className="w-full h-64 md:h-96 object-cover rounded-lg mb-10 shadow-lg"
       />

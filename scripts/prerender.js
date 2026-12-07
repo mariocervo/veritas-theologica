@@ -16,7 +16,6 @@ const routes = [
     path: '/',
     title: 'Veritas Theologica - Livros e E-books Teológicos',
     description: 'Explore as Escrituras Sagradas através de uma nova perspectiva.',
-    // NOVA IMAGEM DA HOME:
     image: 'https://mariocervo.github.io/veritas-theologica/images/foto-autor-livro.jpg',
     url: 'https://mariocervo.github.io/veritas-theologica/',
     type: 'website'
@@ -25,11 +24,36 @@ const routes = [
     path: '/livro/do-covado-ao-talento',
     title: 'Do Côvado ao Talento - Veritas Theologica',
     description: 'Entenda as medidas bíblicas e descubra uma nova dimensão das Escrituras.',
-    // NOVA IMAGEM DO LIVRO:
     image: 'https://mariocervo.github.io/veritas-theologica/images/capa-livro.jpg',
     url: 'https://mariocervo.github.io/veritas-theologica/livro/do-covado-ao-talento',
     type: 'book'
+  },
+  // --- NOVAS ROTAS ADICIONADAS AQUI ---
+  {
+    path: '/artigos/a-importancia-da-hermeneutica',
+    title: 'A Importância da Hermenêutica Bíblica - Veritas Theologica',
+    description: 'Como interpretar as Escrituras corretamente sem cair em alegorias excessivas ou literalismo extremo.',
+    image: 'https://mariocervo.github.io/veritas-theologica/images/artigo-capa.jpg',
+    url: 'https://mariocervo.github.io/veritas-theologica/artigos/a-importancia-da-hermeneutica',
+    type: 'article'
+  },
+  {
+    path: '/cursos',
+    title: 'Cursos de Teologia - Veritas Theologica',
+    description: 'Aprofunde seus conhecimentos com nossos cursos exclusivos.',
+    image: 'https://mariocervo.github.io/veritas-theologica/images/curso-capa.jpg',
+    url: 'https://mariocervo.github.io/veritas-theologica/cursos',
+    type: 'website'
+  },
+  {
+    path: '/indicacoes',
+    title: 'Indicações de Obras - Veritas Theologica',
+    description: 'Recomendações de livros essenciais para o estudante de teologia.',
+    image: 'https://mariocervo.github.io/veritas-theologica/images/indicacao-capa.jpg',
+    url: 'https://mariocervo.github.io/veritas-theologica/indicacoes',
+    type: 'website'
   }
+  // --- FIM DAS NOVAS ROTAS ---
 ];
 
 // Função para criar as pastas e os arquivos HTML

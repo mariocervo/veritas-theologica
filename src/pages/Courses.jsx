@@ -13,29 +13,32 @@ export function Courses() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         {cursos.map((curso) => (
-          <div key={curso.id} className="bg-black/40 border border-white/10 rounded-lg overflow-hidden flex flex-col hover:border-brand-gold/50 transition-colors">
+          <div key={curso.id} className="bg-black/40 border border-white/10 rounded-lg overflow-hidden flex flex-col hover:border-brand-gold/50 transition-colors group">
             
-            {/* Quadrado preto no lugar da imagem de capa do curso */}
-            <div className="h-56 bg-black border-b border-white/10 flex items-center justify-center">
-              <span className="text-gray-600 text-lg font-semibold uppercase tracking-widest">Em breve</span>
+            {/* Área da Imagem */}
+            <div className="h-56 overflow-hidden">
+              <img 
+                /* Usando a mesma lógica de segurança do Articles para achar a imagem */
+                src={curso.imagem.startsWith('http') ? curso.imagem : `${import.meta.env.BASE_URL}${curso.imagem.replace(/^\//, '')}`} 
+                alt={curso.titulo} 
+                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+              />
             </div>
 
+            {/* Área de Texto */}
             <div className="p-6 flex-grow flex flex-col">
-              {/* O título do curso continua dinâmico (Teologia Bíblica Sistemática / Hermenêutica Avançada) */}
               <h2 className="text-2xl font-bold text-white mb-3">{curso.titulo}</h2>
+              <p className="text-gray-400 text-sm mb-6 flex-grow">{curso.descricao}</p>
               
-              {/* Descrição alterada conforme pedido */}
-              <p className="text-gray-400 text-sm mb-6 flex-grow">
-                Em breve teremos novidades e lançamentos.
-              </p>
-              
-              {/* Botão desativado */}
-              <button 
-                disabled
-                className="bg-gray-800 text-gray-500 font-bold py-3 px-6 rounded text-center w-full cursor-not-allowed"
+              {/* Botão da Hotmart */}
+              <a 
+                href={curso.linkHotmart}
+                target="_blank"
+                rel="noreferrer"
+                className="bg-brand-gold text-black font-bold py-3 px-6 rounded text-center hover:bg-yellow-500 transition-colors w-full"
               >
-                Em Breve
-              </button>
+                Conhecer o Curso
+              </a>
             </div>
           </div>
         ))}
