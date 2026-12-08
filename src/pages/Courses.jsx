@@ -1,4 +1,5 @@
 import { cursos } from '../data/cursos';
+import { ShareButtons } from '../components/ui/ShareButtons';
 
 export function Courses() {
   return (
@@ -18,7 +19,6 @@ export function Courses() {
             {/* Área da Imagem */}
             <div className="h-56 overflow-hidden">
               <img 
-                /* Usando a mesma lógica de segurança do Articles para achar a imagem */
                 src={curso.imagem.startsWith('http') ? curso.imagem : `${import.meta.env.BASE_URL}${curso.imagem.replace(/^\//, '')}`} 
                 alt={curso.titulo} 
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
@@ -39,6 +39,16 @@ export function Courses() {
               >
                 Conhecer o Curso
               </a>
+
+              {/* Compartilhamento */}
+              <div className="mt-4 pt-4 border-t border-white/10 flex justify-between items-center">
+                <span className="text-xs text-gray-500 uppercase font-bold">Compartilhar:</span>
+                <ShareButtons 
+                  url={`https://mariocervo.github.io/veritas-theologica/cursos`} 
+                  title={curso.titulo} 
+                  text={`Conheça o curso: ${curso.titulo}`} 
+                />
+              </div>
             </div>
           </div>
         ))}
