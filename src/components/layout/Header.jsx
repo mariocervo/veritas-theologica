@@ -9,7 +9,7 @@ export function Header() {
   const menuItems = [
     { path: '/', label: 'Início' },
     { path: '/sobre', label: 'Sobre Nós' },
-    { path: '/cursos', label: 'Teologia EAD - Prof. Mario' }, // ALTERADO AQUI
+    { path: '/cursos', label: 'Teologia EAD - Prof. Mario' },
     { path: '/artigos', label: 'Artigos Teológicos' },
     { path: '/indicacoes', label: 'Indicações de Obras' },
     { path: '/contato', label: 'Contato' },
@@ -27,7 +27,9 @@ export function Header() {
 
         {/* Navegação Desktop */}
         <nav className="hidden lg:flex gap-4 xl:gap-6 items-center font-semibold text-xs xl:text-sm">
-          {menuItems.map((item) => (
+          
+          {/* 1. Renderiza os 3 primeiros botões */}
+          {menuItems.slice(0, 3).map((item) => (
             <Link 
               key={item.path} 
               to={item.path} 
@@ -39,14 +41,14 @@ export function Header() {
             </Link>
           ))}
 
-          {/* 7º Botão: Dropdown SEMINAD (Desktop) */}
+          {/* 2. Renderiza o 4º Botão (Dropdown SEMINAD) */}
           <div 
             className="relative group"
             onMouseEnter={() => setIsSeminadOpen(true)}
             onMouseLeave={() => setIsSeminadOpen(false)}
           >
             <button className="text-gray-300 hover:text-brand-gold transition-colors flex items-center gap-1 py-2 text-left">
-              Teologia presencial SEMINAD {/* ALTERADO AQUI */}
+              Teologia presencial SEMINAD
               <svg className={`w-3 h-3 transition-transform ${isSeminadOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" /></svg>
             </button>
 
@@ -64,12 +66,25 @@ export function Header() {
                 <div className="p-3">
                   <p className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2 px-2">Sobre o Curso</p>
                   <a href="https://seminad.com.br/teologia" target="_blank" rel="noreferrer" className="block px-4 py-2 text-sm text-gray-300 hover:bg-brand-gold hover:text-black rounded transition-colors">
-                    Site Oficial SEMINAD São José do Rio Preto {/* ALTERADO AQUI */}
+                    Site Oficial SEMINAD São José do Rio Preto
                   </a>
                 </div>
               </div>
             )}
           </div>
+
+          {/* 3. Renderiza os botões restantes (Artigos, Indicações, Contato) */}
+          {menuItems.slice(3).map((item) => (
+            <Link 
+              key={item.path} 
+              to={item.path} 
+              className={`transition-colors hover:text-brand-gold ${
+                location.pathname === item.path ? 'text-brand-gold' : 'text-gray-300'
+              }`}
+            >
+              {item.label}
+            </Link>
+          ))}
         </nav>
 
         {/* Botão Mobile (Hambúrguer) */}
@@ -91,7 +106,9 @@ export function Header() {
       {isMenuOpen && (
         <div className="lg:hidden bg-black border-t border-white/10 max-h-[80vh] overflow-y-auto">
           <nav className="flex flex-col px-6 py-4 space-y-4">
-            {menuItems.map((item) => (
+            
+            {/* 1. Renderiza os 3 primeiros botões no mobile */}
+            {menuItems.slice(0, 3).map((item) => (
               <Link 
                 key={item.path} 
                 to={item.path} 
@@ -104,13 +121,13 @@ export function Header() {
               </Link>
             ))}
 
-            {/* 7º Botão Mobile */}
+            {/* 2. Botão Mobile SEMINAD */}
             <div className="flex flex-col">
               <button 
                 onClick={() => setIsSeminadOpen(!isSeminadOpen)}
                 className="text-sm font-semibold text-gray-300 flex items-center justify-between w-full text-left"
               >
-                Teologia presencial SEMINAD {/* ALTERADO AQUI */}
+                Teologia presencial SEMINAD
                 <svg className={`w-4 h-4 transition-transform ${isSeminadOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" /></svg>
               </button>
               
@@ -121,10 +138,25 @@ export function Header() {
                   <a href="https://wa.me/5517991266841" target="_blank" rel="noreferrer" className="text-sm text-gray-400 hover:text-brand-gold">WhatsApp</a>
                   
                   <p className="text-xs font-bold text-gray-500 uppercase tracking-wider mt-2">Sobre o Curso</p>
-                  <a href="https://seminad.com.br/teologia" target="_blank" rel="noreferrer" className="text-sm text-gray-400 hover:text-brand-gold">Site Oficial SEMINAD São José do Rio Preto</a> {/* ALTERADO AQUI */}
+                  <a href="https://seminad.com.br/teologia" target="_blank" rel="noreferrer" className="text-sm text-gray-400 hover:text-brand-gold">Site Oficial SEMINAD São José do Rio Preto</a>
                 </div>
               )}
             </div>
+
+            {/* 3. Renderiza os botões restantes no mobile */}
+            {menuItems.slice(3).map((item) => (
+              <Link 
+                key={item.path} 
+                to={item.path} 
+                onClick={() => setIsMenuOpen(false)}
+                className={`text-sm font-semibold ${
+                  location.pathname === item.path ? 'text-brand-gold' : 'text-gray-300'
+                }`}
+              >
+                {item.label}
+              </Link>
+            ))}
+            
           </nav>
         </div>
       )}
