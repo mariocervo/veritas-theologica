@@ -14,7 +14,8 @@ import { Recommendations } from './pages/Recommendations';
 
 export default function AppLayout() {
   return (
-    <div className="flex flex-col min-h-screen w-full overflow-x-hidden">
+    /* AQUI ESTÁ A IMAGEM DE FUNDO GLOBAL */
+    <div className="flex flex-col min-h-screen w-full overflow-x-hidden bg-[url('/images/fundo-site.jpg')] bg-cover bg-center bg-no-repeat bg-fixed">
       <Header />
       <main className="flex-grow pt-20 w-full">
         <Routes>
