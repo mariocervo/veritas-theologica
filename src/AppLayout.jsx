@@ -1,4 +1,6 @@
+
 import { Routes, Route } from 'react-router-dom';
+
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
 import { SocialFloat } from './components/ui/SocialFloat';
@@ -11,12 +13,14 @@ import { Contact } from './pages/Contact';
 import { EbookDetail } from './pages/EbookDetail';
 import { Courses } from './pages/Courses';
 import { Recommendations } from './pages/Recommendations';
+import { News } from './pages/News';
 
 export default function AppLayout() {
   return (
-    /* AQUI ESTÁ A IMAGEM DE FUNDO GLOBAL */
     <div className="flex flex-col min-h-screen w-full overflow-x-hidden bg-[url('/images/fundo-site.jpg')] bg-cover bg-center bg-no-repeat bg-fixed">
+
       <Header />
+
       <main className="flex-grow pt-20 w-full">
         <Routes>
           <Route path="/" element={<Home />} />
@@ -27,10 +31,17 @@ export default function AppLayout() {
           <Route path="/livro/:id" element={<EbookDetail />} />
           <Route path="/cursos" element={<Courses />} />
           <Route path="/indicacoes" element={<Recommendations />} />
+
+          {/* Nova página de novidades */}
+          <Route path="/novidades" element={<News />} />
+
         </Routes>
       </main>
+
       <Footer />
+
       <SocialFloat />
+
     </div>
   );
 }

@@ -13,6 +13,7 @@ export function Header() {
     { path: '/artigos', label: 'Artigos Teológicos' },
     { path: '/indicacoes', label: 'Indicações de Obras' },
     { path: '/contato', label: 'Contato' },
+    { path: '/novidades', label: 'Novidades' }, // <-- NOVO BOTÃO
   ];
 
   return (
@@ -26,7 +27,7 @@ export function Header() {
         </Link>
 
         {/* Navegação Desktop */}
-        <nav className="hidden lg:flex gap-4 xl:gap-6 items-center font-semibold text-xs xl:text-sm">
+        <nav className="hidden lg:flex gap-3 xl:gap-5 items-center font-semibold text-xs xl:text-sm">
           
           {/* 1. Renderiza os 3 primeiros botões */}
           {menuItems.slice(0, 3).map((item) => (
@@ -56,24 +57,25 @@ export function Header() {
               <div className="absolute top-full right-0 mt-0 w-72 bg-gray-900 border border-white/10 rounded-lg shadow-2xl overflow-hidden z-50">
                 <div className="p-3 border-b border-white/10">
                   <p className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2 px-2">Redes Sociais</p>
-                  <a href="https://www.instagram.com/seminadinternacional?utm_source=ig_web_button_share_sheet&lqvp=ZDNlZDc0MzIxNw==" target="_blank" rel="noreferrer" className="block px-4 py-2 text-sm text-gray-300 hover:bg-brand-gold hover:text-black rounded transition-colors">
-                    Instagram
-                  </a>
-                  <a href="https://wa.me/5517991266841" target="_blank" rel="noreferrer" className="block px-4 py-2 text-sm text-gray-300 hover:bg-brand-gold hover:text-black rounded transition-colors">
-                    WhatsApp
-                  </a>
+                  <a href="https://www.instagram.com/seminadinternacional?utm_source=ig_web_button_share_sheet&lqvp=ZDNlZDc0MzIxNw==" target="_blank" rel="noreferrer" className="block px-4 py-2 text-sm text-gray-300 hover:bg-brand-gold hover:text-black rounded transition-colors">Instagram</a>
+                  <a href="https://wa.me/5517991266841" target="_blank" rel="noreferrer" className="block px-4 py-2 text-sm text-gray-300 hover:bg-brand-gold hover:text-black rounded transition-colors">WhatsApp</a>
                 </div>
-                <div className="p-3">
+                <div className="p-3 border-b border-white/10">
                   <p className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2 px-2">Sobre o Curso</p>
-                  <a href="https://seminad.com.br/teologia" target="_blank" rel="noreferrer" className="block px-4 py-2 text-sm text-gray-300 hover:bg-brand-gold hover:text-black rounded transition-colors">
-                    Site Oficial SEMINAD São José do Rio Preto
-                  </a>
+                  <a href="https://seminad.com.br/teologia" target="_blank" rel="noreferrer" className="block px-4 py-2 text-sm text-gray-300 hover:bg-brand-gold hover:text-black rounded transition-colors">Site Oficial SEMINAD São José do Rio Preto</a>
+                </div>
+                {/* NOVO BLOCO: CUPOM DE DESCONTO */}
+                <div className="p-3">
+                  <p className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2 px-2">Cupom de Desconto</p>
+                  <Link to="/contato?tab=cupom" className="block px-4 py-2 text-sm text-brand-gold hover:bg-brand-gold hover:text-black rounded transition-colors font-bold">
+                    Inscreva-se e garanta o seu
+                  </Link>
                 </div>
               </div>
             )}
           </div>
 
-          {/* 3. Renderiza os botões restantes (Artigos, Indicações, Contato) */}
+          {/* 3. Renderiza os botões restantes */}
           {menuItems.slice(3).map((item) => (
             <Link 
               key={item.path} 
@@ -139,6 +141,10 @@ export function Header() {
                   
                   <p className="text-xs font-bold text-gray-500 uppercase tracking-wider mt-2">Sobre o Curso</p>
                   <a href="https://seminad.com.br/teologia" target="_blank" rel="noreferrer" className="text-sm text-gray-400 hover:text-brand-gold">Site Oficial SEMINAD São José do Rio Preto</a>
+
+                  {/* NOVO BLOCO MOBILE: CUPOM DE DESCONTO */}
+                  <p className="text-xs font-bold text-gray-500 uppercase tracking-wider mt-2">Cupom de Desconto</p>
+                  <Link to="/contato?tab=cupom" onClick={() => setIsMenuOpen(false)} className="text-sm text-brand-gold font-bold hover:text-white">Inscreva-se e garanta o seu</Link>
                 </div>
               )}
             </div>
