@@ -14,8 +14,26 @@ const PageTemplate = ({ title, description, ogImage, ogType }) => {
         <meta property="og:description" content={description} />
         <meta property="og:image" content={ogImage} />
         <meta property="og:type" content={ogType} />
+
+        {/* Google Tag Manager (GTM) */}
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5MRQZGZQ"></script>
+        <script>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+        </script>
       </head>
       <body>
+        {/* Google Tag Manager (noscript) */}
+        <noscript>
+          <iframe 
+            src="https://www.googletagmanager.com/ns.html?id=GTM-5MRQZGZQ"
+            height="0" 
+            width="0" 
+            style={{ display: 'none', visibility: 'hidden' }}
+          ></iframe>
+        </noscript>
+        
         <div id="root"></div>
         <script type="module" src="/src/main.jsx"></script>
       </body>

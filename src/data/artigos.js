@@ -5,7 +5,8 @@ export const artigos = [
     titulo: 'A Importância da Hermenêutica Bíblica',
     autor: 'Mario G. S. Carvalho',
     data: '15 de Novembro, 2026',
-    imagem: '/images/artigo-capa.jpg', // <-- ALTERADO PARA A SUA IMAGEM LOCAL
+    // CORRIGIDO: Adicionado o prefixo do repositório
+    imagem: '/veritas-theologica/images/artigo-capa.jpg', 
     resumo: 'Como interpretar as Escrituras corretamente sem cair em alegorias excessivas ou literalismo extremo.',
     conteudo: `
       A hermenêutica é a ciência da interpretação. Quando nos aproximamos do texto bíblico, precisamos estar cientes de que estamos lidando com um documento antigo, escrito em línguas diferentes e em contextos culturais muito distantes do nosso.
