@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { BookScene } from '../components/3d/BookScene';
+import { FloatingLeadVideo } from '../components/ui/FloatingLeadVideo'; // <-- IMPORTADO AQUI
 import { ebooks } from '../data/ebooks';
 
 class ErrorBoundary extends React.Component {
@@ -79,6 +80,9 @@ export function Home() {
       <ErrorBoundary>
         <BookScene coverUrl={livroDestaque.capa} />
       </ErrorBoundary>
+
+      {/* VÍDEO FLUTUANTE DE CAPTAÇÃO */}
+      <FloatingLeadVideo />
     </div>
   );
 }

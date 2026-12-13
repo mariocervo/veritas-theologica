@@ -13,7 +13,7 @@ export function Header() {
     { path: '/artigos', label: 'Artigos Teológicos' },
     { path: '/indicacoes', label: 'Indicações de Obras' },
     { path: '/contato', label: 'Contato' },
-    { path: '/novidades', label: 'Novidades' }, // <-- NOVO BOTÃO
+    { path: '/novidades', label: 'Novidades' },
   ];
 
   return (
@@ -42,7 +42,7 @@ export function Header() {
             </Link>
           ))}
 
-          {/* 2. Renderiza o 4º Botão (Dropdown SEMINAD) */}
+          {/* 2. Dropdown SEMINAD (Desktop) */}
           <div 
             className="relative group"
             onMouseEnter={() => setIsSeminadOpen(true)}
@@ -54,17 +54,26 @@ export function Header() {
             </button>
 
             {isSeminadOpen && (
-              <div className="absolute top-full right-0 mt-0 w-72 bg-gray-900 border border-white/10 rounded-lg shadow-2xl overflow-hidden z-50">
+              <div className="absolute top-full right-0 mt-0 w-80 bg-gray-900 border border-white/10 rounded-lg shadow-2xl overflow-hidden z-50">
+                {/* 1º Bloco: Sobre o Curso */}
+                <div className="p-3 border-b border-white/10">
+                  <p className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2 px-2">Sobre o Curso</p>
+                  <a href="https://seminad.com.br/teologia" target="_blank" rel="noreferrer" className="block px-4 py-2 text-sm text-gray-300 hover:bg-brand-gold hover:text-black rounded transition-colors">
+                    Bacharelado livre em teologia pelo SEMINAD São José do Rio Preto
+                  </a>
+                  <a href="https://www.youtube.com/watch?v=mqHAVAn5pMs&t=186s" target="_blank" rel="noreferrer" className="block px-4 py-2 text-sm text-gray-300 hover:bg-brand-gold hover:text-black rounded transition-colors">
+                    O que é o SEMINAD?
+                  </a>
+                </div>
+
+                {/* 2º Bloco: Redes Sociais */}
                 <div className="p-3 border-b border-white/10">
                   <p className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2 px-2">Redes Sociais</p>
                   <a href="https://www.instagram.com/seminadinternacional?utm_source=ig_web_button_share_sheet&lqvp=ZDNlZDc0MzIxNw==" target="_blank" rel="noreferrer" className="block px-4 py-2 text-sm text-gray-300 hover:bg-brand-gold hover:text-black rounded transition-colors">Instagram</a>
                   <a href="https://wa.me/5517991266841" target="_blank" rel="noreferrer" className="block px-4 py-2 text-sm text-gray-300 hover:bg-brand-gold hover:text-black rounded transition-colors">WhatsApp</a>
                 </div>
-                <div className="p-3 border-b border-white/10">
-                  <p className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2 px-2">Sobre o Curso</p>
-                  <a href="https://seminad.com.br/teologia" target="_blank" rel="noreferrer" className="block px-4 py-2 text-sm text-gray-300 hover:bg-brand-gold hover:text-black rounded transition-colors">Site Oficial SEMINAD São José do Rio Preto</a>
-                </div>
-                {/* NOVO BLOCO: CUPOM DE DESCONTO */}
+                
+                {/* 3º Bloco: Cupom */}
                 <div className="p-3">
                   <p className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2 px-2">Cupom de Desconto</p>
                   <Link to="/contato?tab=cupom" className="block px-4 py-2 text-sm text-brand-gold hover:bg-brand-gold hover:text-black rounded transition-colors font-bold">
@@ -91,7 +100,7 @@ export function Header() {
 
         {/* Botão Mobile (Hambúrguer) */}
         <button 
-          className="lg:hidden text-white focus:outline-none"
+          className="lg:hidden text-white focus:outline-none cursor-pointer"
           onClick={() => setIsMenuOpen(!isMenuOpen)}
         >
           <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -109,7 +118,6 @@ export function Header() {
         <div className="lg:hidden bg-black border-t border-white/10 max-h-[80vh] overflow-y-auto">
           <nav className="flex flex-col px-6 py-4 space-y-4">
             
-            {/* 1. Renderiza os 3 primeiros botões no mobile */}
             {menuItems.slice(0, 3).map((item) => (
               <Link 
                 key={item.path} 
@@ -123,11 +131,11 @@ export function Header() {
               </Link>
             ))}
 
-            {/* 2. Botão Mobile SEMINAD */}
+            {/* Mobile SEMINAD Dropdown */}
             <div className="flex flex-col">
               <button 
                 onClick={() => setIsSeminadOpen(!isSeminadOpen)}
-                className="text-sm font-semibold text-gray-300 flex items-center justify-between w-full text-left"
+                className="text-sm font-semibold text-gray-300 flex items-center justify-between w-full text-left cursor-pointer"
               >
                 Teologia presencial SEMINAD
                 <svg className={`w-4 h-4 transition-transform ${isSeminadOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" /></svg>
@@ -135,21 +143,20 @@ export function Header() {
               
               {isSeminadOpen && (
                 <div className="mt-2 pl-4 flex flex-col space-y-3 border-l border-white/20">
-                  <p className="text-xs font-bold text-gray-500 uppercase tracking-wider">Redes Sociais</p>
+                  <p className="text-xs font-bold text-gray-500 uppercase tracking-wider">Sobre o Curso</p>
+                  <a href="https://seminad.com.br/teologia" target="_blank" rel="noreferrer" className="text-sm text-gray-400 hover:text-brand-gold">Bacharelado livre em teologia pelo SEMINAD São José do Rio Preto</a>
+                  <a href="https://www.youtube.com/watch?v=mqHAVAn5pMs&t=186s" target="_blank" rel="noreferrer" className="text-sm text-gray-400 hover:text-brand-gold">O que é o SEMINAD?</a>
+
+                  <p className="text-xs font-bold text-gray-500 uppercase tracking-wider mt-2">Redes Sociais</p>
                   <a href="https://www.instagram.com/seminadinternacional?utm_source=ig_web_button_share_sheet&lqvp=ZDNlZDc0MzIxNw==" target="_blank" rel="noreferrer" className="text-sm text-gray-400 hover:text-brand-gold">Instagram</a>
                   <a href="https://wa.me/5517991266841" target="_blank" rel="noreferrer" className="text-sm text-gray-400 hover:text-brand-gold">WhatsApp</a>
-                  
-                  <p className="text-xs font-bold text-gray-500 uppercase tracking-wider mt-2">Sobre o Curso</p>
-                  <a href="https://seminad.com.br/teologia" target="_blank" rel="noreferrer" className="text-sm text-gray-400 hover:text-brand-gold">Site Oficial SEMINAD São José do Rio Preto</a>
 
-                  {/* NOVO BLOCO MOBILE: CUPOM DE DESCONTO */}
                   <p className="text-xs font-bold text-gray-500 uppercase tracking-wider mt-2">Cupom de Desconto</p>
                   <Link to="/contato?tab=cupom" onClick={() => setIsMenuOpen(false)} className="text-sm text-brand-gold font-bold hover:text-white">Inscreva-se e garanta o seu</Link>
                 </div>
               )}
             </div>
 
-            {/* 3. Renderiza os botões restantes no mobile */}
             {menuItems.slice(3).map((item) => (
               <Link 
                 key={item.path} 
@@ -162,7 +169,6 @@ export function Header() {
                 {item.label}
               </Link>
             ))}
-            
           </nav>
         </div>
       )}
