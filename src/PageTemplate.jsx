@@ -8,7 +8,8 @@ const PageTemplate = ({ title, description, ogImage, ogType }) => {
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>{title}</title>
         <meta name="description" content={description} />
-        
+        <link rel="icon" type="image/svg+xml" href="/veritas-theologica/favicon.svg" />
+
         {/* Tags Open Graph */}
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
@@ -44,7 +45,23 @@ const PageTemplate = ({ title, description, ogImage, ogType }) => {
         </noscript>
         
         <div id="root"></div>
-        <script type="module" src="/src/main.jsx"></script>
+
+        {/* Tawk.to Live Chat */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+              (function(){
+                var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+                s1.async=true;
+                s1.src='https://embed.tawk.to/6b200d90436bf943cb77367e/1k9qj9v81';
+                s1.charset='UTF-8';
+                s1.setAttribute('crossorigin','*');
+                s0.parentNode.insertBefore(s1,s0);
+              })();
+            `,
+          }}
+        />
       </body>
     </html>
   );
