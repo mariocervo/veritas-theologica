@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { ebooks } from '../data/ebooks';
 import { BookScene } from '../components/3d/BookScene';
 import { BookPreview } from '../components/3d/BookPreview';
 import { ShareButtons } from '../components/ui/ShareButtons';
+import { track } from '../lib/metaPixel';
 
 export function EbookDetail() {
   const { id } = useParams();
@@ -12,6 +13,17 @@ export function EbookDetail() {
   
   const [modalVideoAberto, setModalVideoAberto] = useState(false);
   const [modalPreviewAberto, setModalPreviewAberto] = useState(false);
+
+  useEffect(() => {
+    if (livro) {
+      track('ViewContent', {
+        content_name: livro.titulo,
+        content_category: 'livro',
+        content_ids: [livro.id],
+        content_type: 'product',
+      });
+    }
+  }, [livro]);
 
   if (!livro) {
     return (
@@ -78,7 +90,13 @@ export function EbookDetail() {
           <p className="text-sm md:text-base text-gray-400 mb-6 md:mb-8 leading-relaxed text-justify md:text-left">{livro.descricao}</p>
 
           <div className="flex flex-col gap-3 md:gap-4 mb-6 md:mb-10">
-            <a href={livro.linkEbook} target="_blank" rel="noreferrer" className="bg-brand-gold text-black font-bold py-3 md:py-4 px-4 md:px-8 rounded text-center text-sm md:text-base hover:bg-yellow-500 transition-colors shadow-lg shadow-brand-gold/20">
+            <a 
+              href={livro.linkEbook} 
+              target="_blank" 
+              rel="noreferrer" 
+              onClick={() => track('InitiateCheckout', { content_name: livro.titulo, content_ids: [livro.id], content_type: 'product' })}
+              className="bg-brand-gold text-black font-bold py-3 md:py-4 px-4 md:px-8 rounded text-center text-sm md:text-base hover:bg-yellow-500 transition-colors shadow-lg shadow-brand-gold/20"
+            >
               Compre o E-book digital
             </a>
             
@@ -94,12 +112,17 @@ export function EbookDetail() {
               </button>
             </div>
 
-            <a href={livro.linkFisico} target="_blank" rel="noreferrer" className="border border-gray-500 text-gray-300 text-sm md:text-base font-semibold py-2 md:py-3 px-4 md:px-8 rounded text-center hover:border-white hover:text-white transition-colors mt-1 md:mt-2">
+            <a 
+              href={livro.linkFisico} 
+              target="_blank" 
+              rel="noreferrer" 
+              onClick={() => track('InitiateCheckout', { content_name: livro.titulo, content_ids: [livro.id], content_type: 'product' })}
+              className="border border-gray-500 text-gray-300 text-sm md:text-base font-semibold py-2 md:py-3 px-4 md:px-8 rounded text-center hover:border-white hover:text-white transition-colors mt-1 md:mt-2"
+            >
               Comprar Livro Físico
             </a>
           </div>
 
-          {/* COMPARTILHAMENTO COMPACTO */}
           <div className="border-t border-gray-800 pt-4 md:pt-6">
             <p className="text-xs md:text-sm text-gray-400 mb-2 md:mb-3 uppercase tracking-wider font-bold">Compartilhe esta obra:</p>
             <ShareButtons 
