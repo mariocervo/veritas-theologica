@@ -38,6 +38,14 @@ jobs:
       - name: Build & Prerender
         run: npm run build
 
+      # Limpa artefatos antigos "github-pages" antes de criar o novo
+      # Evita o erro "Multiple artifacts named github-pages" em caso de reexecução
+      - name: Delete old github-pages artifacts
+        uses: geekyeggo/delete-artifact@v5
+        with:
+          name: github-pages
+          failOnError: false
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
