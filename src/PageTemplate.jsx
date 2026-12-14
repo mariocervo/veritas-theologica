@@ -17,12 +17,17 @@ const PageTemplate = ({ title, description, ogImage, ogType }) => {
 
         {/* Google Tag Manager (GTM) */}
         <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5MRQZGZQ"></script>
+
+        {/* Google Analytics 4 (GA4) */}
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-7WV68SQH80"></script>
         <script
           dangerouslySetInnerHTML={{
             __html: `
               window.dataLayer = window.dataLayer || [];
               function gtag(){dataLayer.push(arguments);}
               gtag('js', new Date());
+              gtag('config', 'G-7WV68SQH80');
+              gtag('config', 'GTM-5MRQZGZQ');
             `,
           }}
         />

@@ -15,27 +15,18 @@ const routes = [
   {
     path: '/',
     title: 'Veritas Theologica - Livros e E-books Teológicos',
-    description: 'Explore as Escrituras Sagradas através de uma nova perspectiva.',
+    description: 'Explore as Escrituras Sagradas através de uma nova perspectiva. Livros digitais e físicos de teologia.',
     image: 'https://mariocervo.github.io/veritas-theologica/images/foto-autor-livro.jpg',
     url: 'https://mariocervo.github.io/veritas-theologica/',
     type: 'website'
   },
   {
-    path: '/livro/do-covado-ao-talento',
-    title: 'Do Côvado ao Talento - Veritas Theologica',
-    description: 'Entenda as medidas bíblicas e descubra uma nova dimensão das Escrituras.',
-    image: 'https://mariocervo.github.io/veritas-theologica/images/capa-livro.jpg',
-    url: 'https://mariocervo.github.io/veritas-theologica/livro/do-covado-ao-talento',
-    type: 'book'
-  },
-  // --- NOVAS ROTAS ADICIONADAS AQUI ---
-  {
-    path: '/artigos/a-importancia-da-hermeneutica',
-    title: 'A Importância da Hermenêutica Bíblica - Veritas Theologica',
-    description: 'Como interpretar as Escrituras corretamente sem cair em alegorias excessivas ou literalismo extremo.',
-    image: 'https://mariocervo.github.io/veritas-theologica/images/artigo-capa.jpg',
-    url: 'https://mariocervo.github.io/veritas-theologica/artigos/a-importancia-da-hermeneutica',
-    type: 'article'
+    path: '/sobre',
+    title: 'Sobre Nós - Veritas Theologica',
+    description: 'Conheça a história, a missão e o autor por trás da Veritas Theologica.',
+    image: 'https://mariocervo.github.io/veritas-theologica/images/autor.jpg',
+    url: 'https://mariocervo.github.io/veritas-theologica/sobre',
+    type: 'website'
   },
   {
     path: '/cursos',
@@ -46,14 +37,53 @@ const routes = [
     type: 'website'
   },
   {
+    path: '/artigos',
+    title: 'Artigos Teológicos - Veritas Theologica',
+    description: 'Reflexões acadêmicas, bíblicas e apologéticas para o seu crescimento espiritual e intelectual.',
+    image: 'https://mariocervo.github.io/veritas-theologica/images/artigo-capa.jpg',
+    url: 'https://mariocervo.github.io/veritas-theologica/artigos',
+    type: 'website'
+  },
+  {
+    path: '/artigos/a-importancia-da-hermeneutica',
+    title: 'A Importância da Hermenêutica Bíblica - Veritas Theologica',
+    description: 'Como interpretar as Escrituras corretamente sem cair em alegorias excessivas ou literalismo extremo.',
+    image: 'https://mariocervo.github.io/veritas-theologica/images/artigo-capa.jpg',
+    url: 'https://mariocervo.github.io/veritas-theologica/artigos/a-importancia-da-hermeneutica',
+    type: 'article'
+  },
+  {
     path: '/indicacoes',
     title: 'Indicações de Obras - Veritas Theologica',
     description: 'Recomendações de livros essenciais para o estudante de teologia.',
     image: 'https://mariocervo.github.io/veritas-theologica/images/indicacao-capa.jpg',
     url: 'https://mariocervo.github.io/veritas-theologica/indicacoes',
     type: 'website'
+  },
+  {
+    path: '/contato',
+    title: 'Contato - Veritas Theologica',
+    description: 'Fale conosco, envie sugestões ou tire dúvidas sobre nossos livros e cursos.',
+    image: 'https://mariocervo.github.io/veritas-theologica/images/foto-autor-livro.jpg',
+    url: 'https://mariocervo.github.io/veritas-theologica/contato',
+    type: 'website'
+  },
+  {
+    path: '/novidades',
+    title: 'Novidades e Descontos - Veritas Theologica',
+    description: 'Cadastre seu e-mail para receber novidades e descontos exclusivos.',
+    image: 'https://mariocervo.github.io/veritas-theologica/images/foto-autor-livro.jpg',
+    url: 'https://mariocervo.github.io/veritas-theologica/novidades',
+    type: 'website'
+  },
+  {
+    path: '/livro/do-covado-ao-talento',
+    title: 'Do Côvado ao Talento - Veritas Theologica',
+    description: 'Entenda as medidas bíblicas e descubra uma nova dimensão das Escrituras.',
+    image: 'https://mariocervo.github.io/veritas-theologica/images/capa-livro.jpg',
+    url: 'https://mariocervo.github.io/veritas-theologica/livro/do-covado-ao-talento',
+    type: 'book'
   }
-  // --- FIM DAS NOVAS ROTAS ---
 ];
 
 // Função para criar as pastas e os arquivos HTML
@@ -61,7 +91,7 @@ routes.forEach(route => {
   // Substitui as tags no HTML base
   let html = baseHtml
     .replace(/<title>.*?<\/title>/, `<title>${route.title}</title>`)
-    .replace(/<meta name="description" content=".*?">/, `<meta name="description" content="${route.description}">`)
+    .replace(/<meta name="description" content=".*?"\s*\/?>/, `<meta name="description" content="${route.description}">`)
     // Remove tags antigas de OG e Twitter, se existirem
     .replace(/<meta property="og:.*?>/g, '')
     .replace(/<meta name="twitter:.*?>/g, '');
