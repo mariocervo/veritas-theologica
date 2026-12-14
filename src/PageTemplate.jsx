@@ -46,18 +46,34 @@ const PageTemplate = ({ title, description, ogImage, ogType }) => {
         
         <div id="root"></div>
 
-        {/* Tawk.to Live Chat */}
+        {/* Tawk.to Live Chat + Posicionamento customizado */}
         <script
           dangerouslySetInnerHTML={{
             __html: `
-              var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+              var Tawk_API = Tawk_API || {};
+              Tawk_API.customStyle = {
+                visibility: {
+                  desktop: {
+                    position: 'br',
+                    xOffset: 20,
+                    yOffset: 190
+                  },
+                  mobile: {
+                    position: 'br',
+                    xOffset: 15,
+                    yOffset: 170
+                  }
+                }
+              };
+              var Tawk_LoadStart = new Date();
               (function(){
-                var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
-                s1.async=true;
-                s1.src='https://embed.tawk.to/6b200d90436bf943cb77367e/1k9qj9v81';
-                s1.charset='UTF-8';
-                s1.setAttribute('crossorigin','*');
-                s0.parentNode.insertBefore(s1,s0);
+                var s1 = document.createElement("script"),
+                    s0 = document.getElementsByTagName("script")[0];
+                s1.async = true;
+                s1.src = 'https://embed.tawk.to/6b200d90436bf943cb77367e/1k9qj9v81';
+                s1.charset = 'UTF-8';
+                s1.setAttribute('crossorigin', '*');
+                s0.parentNode.insertBefore(s1, s0);
               })();
             `,
           }}
