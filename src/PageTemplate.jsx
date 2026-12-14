@@ -43,10 +43,10 @@ const PageTemplate = ({ title, description, ogImage, ogType }) => {
             style={{ display: 'none', visibility: 'hidden' }}
           ></iframe>
         </noscript>
-        
+
         <div id="root"></div>
 
-        {/* Tawk.to Live Chat + Posicionamento customizado */}
+        {/* Tawk.to Live Chat - posicionado à esquerda acima do botão Assista */}
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -54,14 +54,14 @@ const PageTemplate = ({ title, description, ogImage, ogType }) => {
               Tawk_API.customStyle = {
                 visibility: {
                   desktop: {
-                    position: 'br',
-                    xOffset: 20,
-                    yOffset: 190
+                    position: 'bl',
+                    xOffset: 24,
+                    yOffset: 100
                   },
                   mobile: {
-                    position: 'br',
-                    xOffset: 15,
-                    yOffset: 170
+                    position: 'bl',
+                    xOffset: 20,
+                    yOffset: 92
                   }
                 }
               };

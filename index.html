@@ -14,16 +14,16 @@
       }(window.location))
     </script>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/veritas-theologica/favicon.ico" />
+    <link rel="icon" type="image/svg+xml" href="/veritas-theologica/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>VERITAS THEOLOGICA</title>
     <meta name="description" content="Explore as Escrituras Sagradas através de uma nova perspectiva. Livros digitais e físicos de teologia." />
     <meta name="google-site-verification" content="rHBQvAtfMTSw4pUQxnKcF-GGZ7n_CRsMTJAcsSWbXfM" />
 
-    <!-- Google Tag Manager (GTM) -->
+    <!-- Google Tag Manager -->
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5MRQZGZQ"></script>
 
-    <!-- Google Analytics 4 (GA4) -->
+    <!-- Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-7WV68SQH80"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -34,27 +34,41 @@
     </script>
   </head>
   <body>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5MRQZGZQ"
-    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
+    <noscript>
+      <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5MRQZGZQ"
+      height="0" width="0" style="display:none;visibility:hidden"></iframe>
+    </noscript>
 
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
 
-    <!--Start of Tawk.to Script-->
+    <!-- Tawk.to Live Chat - posicionado à esquerda acima do botão Assista -->
     <script type="text/javascript">
-      var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+      var Tawk_API = Tawk_API || {};
+      Tawk_API.customStyle = {
+        visibility: {
+          desktop: {
+            position: 'bl',
+            xOffset: 24,
+            yOffset: 100
+          },
+          mobile: {
+            position: 'bl',
+            xOffset: 20,
+            yOffset: 92
+          }
+        }
+      };
+      var Tawk_LoadStart = new Date();
       (function(){
-        var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
-        s1.async=true;
-        s1.src='https://embed.tawk.to/6b200d90436bf943cb77367e/1k9qj9v81';
-        s1.charset='UTF-8';
-        s1.setAttribute('crossorigin','*');
-        s0.parentNode.insertBefore(s1,s0);
+        var s1 = document.createElement("script"),
+            s0 = document.getElementsByTagName("script")[0];
+        s1.async = true;
+        s1.src = 'https://embed.tawk.to/6b200d90436bf943cb77367e/1k9qj9v81';
+        s1.charset = 'UTF-8';
+        s1.setAttribute('crossorigin', '*');
+        s0.parentNode.insertBefore(s1, s0);
       })();
     </script>
-    <!--End of Tawk.to Script-->
   </body>
-  <!-- cache bust 01 -->
 </html>
