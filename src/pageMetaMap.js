@@ -4,7 +4,7 @@ export const pages = [
     bundleEntryPoint: '/src/main.jsx',
     title: 'Veritas Theologica - Livros e E-books Teológicos',
     description: 'Explore as Escrituras Sagradas através de uma nova perspectiva. Livros digitais e físicos de teologia.',
-    ogImage: '/images/og-default.jpg',
+    ogImage: '/images/foto-autor-livro.jpg',
     ogType: 'website',
   },
   {
@@ -61,6 +61,14 @@ export const pages = [
     title: 'Do Côvado ao Talento - Mario G. S. Carvalho',
     description: 'Entenda as medidas bíblicas e descubra uma nova dimensão das Escrituras. Adquira o e-book ou livro físico.',
     ogImage: '/images/capa.jpg',
+    ogType: 'article',
+  },
+  {
+    url: 'artigos/a-importancia-da-hermeneutica/index.html',
+    bundleEntryPoint: '/src/main.jsx',
+    title: 'A Importância da Hermenêutica Bíblica - Veritas Theologica',
+    description: 'Como interpretar as Escrituras corretamente sem cair em alegorias excessivas ou literalismo extremo.',
+    ogImage: '/images/artigo-capa.jpg',
     ogType: 'article',
   },
 ];
